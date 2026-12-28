@@ -72,5 +72,4 @@ q('#form').onsubmit=async e=>{
   }finally{
     if(btn) btn.disabled=false;
   }
-};
 ;render()})();
