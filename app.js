@@ -22,19 +22,42 @@ data.append('email',f.get('email')||'');
 data.append('_replyto',f.get('email')||'');
 data.append('_subject','Nuevo pedido Tuods');
 data.append('message',body);
+
 const btn=e.target.querySelector('[type="submit"]');
-if(btn)btn.disabled=true;
+const originalText=btn?btn.textContent:'Enviar pedido';
+
+if(btn){
+  btn.disabled=true;
+  btn.textContent='Enviando pedido...';
+}
+
 try{
-const response=await fetch('https://formsubmit.co/ajax/37e854835e2e1bfd36fc460165c08617',{
-method:'POST',
-headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
-body:data.toString()
-});
-const result=await response.json();
-if(!response.ok||result.success==='false'||result.success===false)throw new Error();
-alert('¡Pedido enviado correctamente! Gracias por comprar en Tuods.');
-cart=[];save();e.target.reset();
+  const response=await fetch('https://formsubmit.co/ajax/37e854835e2e1bfd36fc460165c08617',{
+    method:'POST',
+    headers:{
+      'Accept':'application/json',
+      'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'
+    },
+    body:data.toString()
+  });
+
+  const result=await response.json();
+
+  if(!response.ok||result.success==='false'||result.success===false){
+    throw new Error();
+  }
+
+  alert('¡Pedido enviado correctamente! Gracias por comprar en Tuods.');
+  cart=[];
+  save();
+  e.target.reset();
+
 }catch(error){
-alert('No se ha podido enviar el pedido. Comprueba tu conexión e inténtalo de nuevo.');
-}finally{if(btn)btn.disabled=false}
+  alert('No se ha podido enviar el pedido. Comprueba tu conexión e inténtalo de nuevo.');
+}finally{
+  if(btn){
+    btn.disabled=false;
+    btn.textContent=originalText;
+  }
+  
 };render()})();
