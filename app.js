@@ -180,7 +180,7 @@
           throw new Error('No se pudo enviar el pedido.');
         }
 
-        alert('¡Pedido enviado correctamente! Gracias por comprar en Tuods.');
+        alert('¡Pedido enviado correctamente! Gracias por comprar en Tibi.');
         cart=[];
         save();
         form.reset();
