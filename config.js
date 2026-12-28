@@ -1,0 +1,1 @@
+window.TUODS_CONFIG={orderEmail:"TU_CORREO@EJEMPLO.COM",catalogUrl:"https://kiwi-b0n37z.my.canva.site/tibiperatu/catlogo",currency:"EUR"};

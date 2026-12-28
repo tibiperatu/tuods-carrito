@@ -1,0 +1,13 @@
+CARRITO TUODS - INSTRUCCIONES
+
+1) En config.js sustituye TU_CORREO@EJEMPLO.COM por tu correo real.
+2) Publica estos archivos en GitHub Pages.
+3) Para añadir un botón de producto en Canva, enlázalo a la URL pública del carrito con parámetros:
+   ?add=taza01&name=Taza%20personalizada&price=12.50
+   Otro ejemplo:
+   ?add=bolsa01&name=Bolsa%20personalizada&price=15
+   Parámetros: add (ID único), name (nombre), price (precio en euros).
+
+El carrito guarda los productos en el navegador del cliente. El pedido se prepara en un correo (mailto); el cliente debe pulsar ENVIAR. No hay pago online ni envío automático desde el sitio. Para correo automático habrá que conectar un servicio de formularios.
+
+La cesta se conserva en el mismo navegador/dispositivo. Antes de vender, añade información legal, privacidad, envíos y devoluciones aplicable.
