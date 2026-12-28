@@ -129,7 +129,7 @@
       const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
 
       const body=[
-        'SOLICITUD DE PEDIDO · TUODS',
+        'SOLICITUD DE PEDIDO · TIBI',
         '',
         ...cart.map(p=>`${p.name} | Cantidad: ${p.qty} | ${fmt(p.price*p.qty)}`),
         '',
@@ -150,7 +150,7 @@
       data.append('name',f.get('name')||'');
       data.append('email',f.get('email')||'');
       data.append('_replyto',f.get('email')||'');
-      data.append('_subject','Nuevo pedido Tuods');
+      data.append('_subject','Nuevo pedido Tibi');
       data.append('message',body);
 
       const btn=form.querySelector('[type="submit"]');
